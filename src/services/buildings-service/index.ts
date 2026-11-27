@@ -346,3 +346,5 @@ app.delete('/cubiculos/:id(\\d+)', authenticate, requireAdmin, async (req: AuthR
 
 const PORT = process.env.PORT_BUILDINGS || 3012;
 app.listen(PORT, () => console.log('Servicio de Edificios corriendo'));
+
+export { app };
