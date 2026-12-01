@@ -146,16 +146,16 @@ app.get('/mapa/data', async (req, res) => {
 });
 app.post('/google/compute-route', authenticate, async (req, res) => {
     try {
-        const { originCoords, destinationCoords, routingPreference = 'TRAFFIC_UNAWARE' } = req.body;
+        const { originCoords, destinationCoords } = req.body;
         if (!originCoords || !destinationCoords)
             return res.status(400).json({ error: 'Faltan coordenadas' });
-        const apiKey = process.env.GOOGLE_ROUTES_API_KEY;
+        const apiKey = process.env.API_KEY;
         const response = await fetch('https://routes.googleapis.com/directions/v2:computeRoutes', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': apiKey, 'X-Goog-FieldMask': 'routes.duration,routes.distanceMeters,routes.polyline.encodedPolyline' },
             body: JSON.stringify({
                 origin: { location: { latLng: originCoords } }, destination: { location: { latLng: destinationCoords } },
-                travelMode: 'WALK', routingPreference, computeAlternativeRoutes: false, languageCode: 'es-MX', units: 'METRIC'
+                travelMode: 'WALK', computeAlternativeRoutes: false, languageCode: 'es-MX', units: 'METRIC'
             })
         });
         const data = await response.json();
@@ -172,7 +172,6 @@ app.post('/check-congestion', async (req, res) => {
         const { id_ruta } = req.body;
         if (!id_ruta)
             return res.status(400).json({ error: 'Falta id_ruta' });
-        // Obtener la hora del sistema en CDMX (o del server)
         const currentHour = new Date().getHours();
         const score = await predecirCongestionRuta(Number(id_ruta), currentHour);
         return res.json({ congested: score > 0.7, score, hour: currentHour });

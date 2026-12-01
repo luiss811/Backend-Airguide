@@ -343,4 +343,5 @@ app.delete('/cubiculos/:id(\\d+)', authenticate, requireAdmin, async (req, res) 
 });
 const PORT = process.env.PORT_BUILDINGS || 3012;
 app.listen(PORT, () => console.log('Servicio de Edificios corriendo'));
+export { app };
 //# sourceMappingURL=index.js.map
