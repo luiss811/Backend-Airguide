@@ -146,7 +146,7 @@ app.get('/mapa/data', async (req: Request, res: Response) => {
 
 app.post('/google/compute-route', authenticate, async (req: Request, res: Response) => {
   try {
-    const { originCoords, destinationCoords, routingPreference = 'TRAFFIC_UNAWARE' } = req.body;
+    const { originCoords, destinationCoords } = req.body;
     if (!originCoords || !destinationCoords) return res.status(400).json({ error: 'Faltan coordenadas' });
 
     const apiKey = process.env.API_KEY;
@@ -155,7 +155,7 @@ app.post('/google/compute-route', authenticate, async (req: Request, res: Respon
       headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': apiKey as string, 'X-Goog-FieldMask': 'routes.duration,routes.distanceMeters,routes.polyline.encodedPolyline' },
       body: JSON.stringify({
         origin: { location: { latLng: originCoords } }, destination: { location: { latLng: destinationCoords } },
-        travelMode: 'WALK', routingPreference, computeAlternativeRoutes: false, languageCode: 'es-MX', units: 'METRIC'
+        travelMode: 'WALK', computeAlternativeRoutes: false, languageCode: 'es-MX', units: 'METRIC'
       })
     });
 

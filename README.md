@@ -78,6 +78,7 @@ npm install --legacy-peer-deps
 
 ### 4. Configuración de Variables de Entorno (.env)
 
+
 ### 5. Ahora sí, en la terminal del servidor backend (Terminal 2), ejecuta el comando 
 ```bash 
 npm run dev
